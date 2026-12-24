@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas</title>
+<meta property="og:title" content="Merry Christmas 🎄 クリスマスカードが届きました">
+<meta property="og:description" content="タップしてカードを開いてね。Tap to open your card.">
+<meta property="og:image" content="https://magnolia-602.github.io/christmas-card/ogp.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://magnolia-602.github.io/christmas-card/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="An animated Christmas card: a fir tree in a pink salon is decorated with travel ornaments, then a gold Merry Christmas greeting appears with the recipient's name. Viewers type the next person's name to make a new card link and pass it on, like a chain greeting card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@1,400&family=Shippori+Mincho:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6d9d2;--ink:#5a2f22;--gold:#b8873a;--teal:#1f9a96}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0,#fff3ee,#f3cfc6 70%,#e9b8ae);color:var(--ink);font:16px/1.55 "Caladea","Shippori Mincho",Georgia,serif;min-height:100svh;overflow-x:clip}
+main{display:flex;flex-direction:column;align-items:center;gap:22px;padding:18px 14px 40px}
+.card{position:relative;width:min(100%,calc(86svh * 9 / 16),460px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #7a3a2a40,0 0 0 1px #d8b27a80;container-type:inline-size;background:#f6d9d2}
+video,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dear{position:absolute;left:0;right:0;top:calc(8.9cqw - .82em);text-align:center;font:italic 400 4.1cqw/1 "Caladea","Shippori Mincho",Georgia,serif;color:#8a4a2e;text-shadow:0 1px 3px #fff8;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6cqw}
+.dear.on{opacity:1}
+.dear{z-index:2}
+.cover{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.cover::after{content:"";position:absolute;inset:0;background:#fff4ee70}
+.cover span{position:absolute;z-index:1;left:50%;top:58%;transform:translate(-50%,-50%);background:#fffaf5;border:1px solid #d8b27a;border-radius:999px;padding:14px 28px;font-size:18px;white-space:nowrap;box-shadow:0 8px 24px #7a3a2a30}
+.cover small{display:block;font-size:13px;color:#8a5a44;text-align:center}
+.cover[hidden]{display:none}
+.again{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #d8b27a;background:#fffaf5e6;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.again[hidden]{display:none}
+section{width:min(100%,460px);background:#fffaf5;border:1px solid #e6c9a4;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px #7a3a2a1a}
+h1{font:italic 400 30px/1.1 "Caladea","Shippori Mincho",serif;margin:0 0 4px;color:var(--gold)}
+p{margin:0 0 14px}
+.ja{display:block;font-size:14px;color:#8a5a44}
+label{display:block;font-size:15px;margin-bottom:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 180px;min-height:48px;border:1px solid #d8b27a;border-radius:12px;padding:0 14px;font:16px "Caladea","Shippori Mincho",Georgia,serif;color:var(--ink);background:#fff}
+button.main,a.main{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:inherit;font-size:16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e7722a;outline-offset:2px}
+.out{margin-top:16px}
+a.line{background:#06c755}
+button.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.row [hidden]{display:none}
+.out[hidden]{display:none}
+.link{font:14px/1.4 ui-monospace,Menlo,monospace;background:#f8ece4;border-radius:10px;padding:10px 12px;overflow-wrap:anywhere;margin-bottom:10px}
+.note{font-size:13px;color:#8a5a44;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.dear{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="card" id="card">
+    <video id="vid" src="card.mp4" poster="poster.jpg" playsinline preload="auto"></video>
+    <div class="dear" id="dear"></div>
+    <button class="cover" id="cover" aria-label="Play the card">
+      <img src="poster.jpg" alt="">
+      <span>Open your card<small>タップしてカードを開く</small></span>
+    </button>
+    <button class="again" id="again" hidden>Watch again · もう一度</button>
+  </div>
+
+  <section>
+    <h1>Pass it on</h1>
+    <p>Type the next person's name to make their own card.<span class="ja">次に送りたい人の名前を入れると、その人宛てのカードができます。</span></p>
+    <form id="form">
+      <label for="to">Their name · お名前</label>
+      <div class="row">
+        <input id="to" maxlength="24" placeholder="e.g. Yuki / ゆきちゃん" autocomplete="off">
+        <button class="main" type="submit">Make card · 作る</button>
+      </div>
+    </form>
+    <div class="out" id="out" hidden>
+      <div class="link" id="link"></div>
+      <div class="row"><a class="main line" id="line" href="#">LINEで送る</a><button class="main" id="share" type="button" hidden>ほかのアプリで送る</button><button class="main alt" id="copy" type="button">リンクをコピー</button></div>
+      <p class="note" id="msg">Tap a button to send it on.<span class="ja">ボタンを押すと、そのまま送れます。</span></p>
+    </div>
+  </section>
+</main>
+<script>
+{
+  const CARD_URL = 'https://magnolia-602.github.io/christmas-card/';
+  const MSG_T = 362 / 30;
+  const $ = (i) => document.getElementById(i);
+  const vid = $('vid'), dear = $('dear'), cover = $('cover'), again = $('again');
+  const enc = (s) => Array.from(new TextEncoder().encode(s), (b) => b.toString(16).padStart(2, '0')).join('');
+  const dec = (h) => { try { return new TextDecoder('utf-8', {fatal: true}).decode(new Uint8Array(h.match(/../g).map((x) => parseInt(x, 16)))); } catch (e) { return ''; } };
+  const nameFromHash = () => { const q = new URLSearchParams(location.search).get('to'); if (q) return q.trim().slice(0, 24); const m = /^#to-([0-9a-f]{2,200})$/.exec(location.hash); return m ? dec(m[1]).trim().slice(0, 24) : ''; };
+
+  let name = '';
+  const setName = () => { name = nameFromHash(); dear.textContent = name ? `Dear ${name},` : ''; tick(); };
+  const tick = () => {
+    const show = name && (!cover.hidden || vid.ended || vid.currentTime >= MSG_T);
+    dear.classList.toggle('on', !!show);
+  };
+  const loop = () => { tick(); if (!vid.paused) requestAnimationFrame(loop); };
+
+  cover.addEventListener('click', async () => {
+    cover.hidden = true; again.hidden = true; dear.classList.remove('on');
+    vid.currentTime = 0;
+    try { await vid.play(); } catch (e) { vid.muted = true; try { await vid.play(); } catch (e2) {} }
+    requestAnimationFrame(loop);
+  });
+  again.addEventListener('click', () => { again.hidden = true; vid.currentTime = 0; dear.classList.remove('on'); vid.play().catch(() => {}); requestAnimationFrame(loop); });
+  vid.addEventListener('ended', () => { again.hidden = false; tick(); });
+  addEventListener('hashchange', setName);
+  setName();
+
+  let link = '';
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = $('to').value.trim().slice(0, 24);
+    if (!n) { $('to').focus(); return; }
+    const base = CARD_URL || location.href.split('#')[0];
+    link = `${base}?to=${encodeURIComponent(n)}`;
+    $('line').href = 'https://line.me/R/msg/text/?' + encodeURIComponent(`🎄 Merry Christmas! ${n}へクリスマスカードが届いています\n${link}`);
+    $('link').textContent = link;
+    $('out').hidden = false;
+    $('out').scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+  if (navigator.share) $('share').hidden = false;
+  $('share').addEventListener('click', async () => { try { await navigator.share({title: 'Merry Christmas', text: 'クリスマスカードが届いています🎄', url: link}); } catch (e) {} });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(link); $('copy').textContent = 'コピーしました'; }
+    catch (e) { $('copy').textContent = '上のリンクを長押ししてコピーしてね'; }
+    setTimeout(() => { $('copy').textContent = 'リンクをコピー'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
